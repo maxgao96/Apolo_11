@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva Variante</title>
+</head>
+<body>
+    <div style="max-width: 500px; margin: 50px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; font-family: Arial, sans-serif;">
+        <h2>🍟 Agregar Variante (Tamaño/Extra)</h2>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" style="padding: 10px; background-color: #17a2b8; color: white; border: none; border-radius: 5px;">Guardar Variante</button>
+            <a href="{% url 'dashboard' %}" style="margin-left: 15px;">Cancelar</a>
+        </form>
+    </div>
+</body>
+</html>
