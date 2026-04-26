@@ -16,9 +16,18 @@
         </div>
 
         <br>
+        
+        {% if user.rol == 'Administrador' %}
+            <div style="margin-bottom: 20px;">
+                <a href="{% url 'registro_staff' %}" style="padding: 10px; background-color: #007bff; color: white; text-decoration: none; border-radius: 5px;">
+                    ➕ Registrar Nuevo Personal
+                </a>
+            </div>
+        {% endif %}
+
         <form action="{% url 'logout' %}" method="post">
             {% csrf_token %}
-            <button type="submit" style="padding: 10px; background-color: #dc3545; color: white; border: none; cursor: pointer;">
+            <button type="submit" style="padding: 10px; background-color: #dc3545; color: white; border: none; cursor: pointer; border-radius: 5px;">
                 Cerrar Sesión
             </button>
         </form>
