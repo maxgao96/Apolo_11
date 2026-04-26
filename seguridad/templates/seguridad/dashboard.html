@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Principal - Apolo 11</title>
+</head>
+<body>
+    <div style="max-width: 800px; margin: 50px auto; font-family: Arial, sans-serif;">
+        <h1>🚀 Bienvenido al Centro de Mando, Apolo 11</h1>
+        
+        <div style="background-color: #e9ecef; padding: 20px; border-radius: 8px;">
+            <h3>Datos de tu sesión:</h3>
+            <p><strong>Usuario:</strong> {{ user.username }}</p>
+            <p><strong>Cédula:</strong> {{ user.ci }}</p>
+            <p><strong>Rol:</strong> {{ user.rol }}</p>
+        </div>
+
+        <br>
+        <form action="{% url 'logout' %}" method="post">
+            {% csrf_token %}
+            <button type="submit" style="padding: 10px; background-color: #dc3545; color: white; border: none; cursor: pointer;">
+                Cerrar Sesión
+            </button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Acceso al Sistema - Apolo 11</title>
+</head>
+<body>
+    <div style="max-width: 400px; margin: 50px auto; padding: 20px; border: 1px solid #ccc;">
+        <h2>Iniciar Sesión</h2>
+        
+        {% if form.errors %}
+            <p style="color: red;">Usuario o contraseña incorrectos. Por favor, intente de nuevo.</p>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %} <p>
+                <label>Nombre de Usuario:</label><br>
+                <input type="text" name="username" required>
+            </p>
+            <p>
+                <label>Contraseña:</label><br>
+                <input type="password" name="password" required>
+            </p>
+            
+            <button type="submit">Ingresar al Sistema</button>
+        </form>
+    </div>
+</body>
+</html>
